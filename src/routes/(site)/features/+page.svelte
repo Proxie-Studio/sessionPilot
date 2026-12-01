@@ -1,4 +1,5 @@
 <script>
+  import { scrollProgress } from '#lib/actions.js';
   import { base } from '#lib/base.js';
   import Split from '#lib/components/Split.svelte';
   import Dots from '#lib/components/Dots.svelte';
@@ -25,7 +26,7 @@
     <Split text="Built for the work that happens every shift." />
     <p class="reveal" style="--d:.4s">Standardize daily operations, simplify staff management, and keep every restaurant running consistently.</p>
   </div>
-  <div class="panel hero-panel reveal"><img src="{base}/assets/S2xkP4y1y0CWBmwndn01fzLwQf0.png" alt="Attendance" /></div>
+  <div class="panel hero-panel reveal" use:scrollProgress><img src="{base}/assets/S2xkP4y1y0CWBmwndn01fzLwQf0.png" alt="Attendance" /></div>
 </section>
 
 <section class="wrap" style="margin-top:90px">

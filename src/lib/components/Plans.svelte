@@ -37,6 +37,7 @@
   </article>
   <article class="plan pro reveal" style="--d:.1s">
     <img class="plan-bg" src="{base}/assets/izM6Io4LYERFIddIZdCV0bYEH5k.png" alt="" />
+    <span class="plan-ring" aria-hidden="true"></span>
     <h4><em>Professional</em></h4>
     <div class="price">Contact Sales</div>
     <p class="muted">per month, billed monthly</p>

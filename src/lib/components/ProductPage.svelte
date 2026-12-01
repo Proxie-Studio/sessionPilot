@@ -1,6 +1,6 @@
 <script>
   import { base } from '#lib/base.js';
-  import { countUp } from '#lib/actions.js';
+  import { countUp, scrollProgress } from '#lib/actions.js';
   import Split from './Split.svelte';
   import PillBtn from './PillBtn.svelte';
   import Dots from './Dots.svelte';
@@ -23,7 +23,7 @@
     <p class="reveal" style="--d:.4s">{o.sub}</p>
     <div class="reveal" style="--d:.5s"><PillBtn href="{base}/contact" label="Try this workflow" /></div>
   </div>
-  <div class="panel hero-panel reveal"><img src="{base}/assets/{o.heroImg}" alt="" /></div>
+  <div class="panel hero-panel reveal" use:scrollProgress><img src="{base}/assets/{o.heroImg}" alt="" /></div>
 </section>
 
 <section class="wrap sec">

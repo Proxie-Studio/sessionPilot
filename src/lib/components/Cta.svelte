@@ -6,6 +6,7 @@
 <section class="wrap">
   <div class="cta reveal">
     <img class="cta-bg" src="{base}/assets/IsVu6rT6bqu5BoGXtiz6Yd36c4.png" alt="" />
+    <div class="cta-glow" aria-hidden="true"></div>
     <div class="cta-in">
       <h2>Run Your Operations From Anywhere.</h2>
       <p>Manage daily tasks, checklists, teams, and operations directly from your phone.</p>

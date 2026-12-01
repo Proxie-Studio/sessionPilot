@@ -4,6 +4,7 @@
   import { afterNavigate } from '$app/navigation';
   import { NAV, APP } from '#lib/site.js';
   import Btn from './Btn.svelte';
+  import { hoverPill } from '#lib/actions.js';
 
   let scrolled = $state(false);
   let open = $state(false); // mobile menu
@@ -33,7 +34,7 @@
 <header class="nav" class:scrolled class:menu-open={open}>
   <div class="wrap nav-in">
     <a href="{base}/" class="logo"><img src="{base}/assets/LBPIdUJOxnjdmfjUONPoNOlkRg.png" alt="Session Pilot" /></a>
-    <nav class="links">
+    <nav class="links" use:hoverPill>
       {#each NAV as n, i}
         {#if i}<i></i>{/if}
         {#if n.children}
