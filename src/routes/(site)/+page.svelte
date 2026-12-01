@@ -20,19 +20,19 @@
 
   /* ---- "Built for Restaurant Operations": hover/click expands a card ---- */
   const cards = [
-    { n: '01.', mosaic: 'mosaic-checklists.svg', prev: 'prev-checklists.svg', t: 'Opening & Closing Checklists', d: 'Standardize every shift with digital opening and closing checklists. Ensure tasks are completed consistently and nothing important is missed.' },
-    { n: '02.', mosaic: 'mosaic-sops.svg', prev: 'prev-sops.svg', t: 'Standard Operating Procedures', d: 'Give every employee clear, consistent instructions for completing tasks correctly across every shift.' },
-    { n: '03.', mosaic: 'mosaic-communication.svg', prev: 'prev-communication.svg', t: 'Team Communication', d: 'Announcements, shift updates, and team messages all in one place. SessionPilot keeps every restaurant aligned, with no missed information or extra work.' },
-    { n: '04.', mosaic: 'mosaic-visibility.svg', prev: 'prev-visibility.svg', t: 'Real-time Visibility', d: 'Track tasks, checklists, and issues in real time across every restaurant. SessionPilot gives managers instant visibility into what’s done, what’s pending, and what needs attention.' }
+    { n: '01.', mosaic: 'mosaic-checklists.svg', prev: 'home/checklists.png', t: 'Opening & Closing Checklists', d: 'Standardize every shift with digital opening and closing checklists. Ensure tasks are completed consistently and nothing important is missed.' },
+    { n: '02.', mosaic: 'mosaic-sops.svg', prev: 'home/sops.png', t: 'Standard Operating Procedures', d: 'Give every employee clear, consistent instructions for completing tasks correctly across every shift.' },
+    { n: '03.', mosaic: 'mosaic-communication.svg', prev: 'home/communication.png', t: 'Team Communication', d: 'Announcements, shift updates, and team messages all in one place. SessionPilot keeps every restaurant aligned, with no missed information or extra work.' },
+    { n: '04.', mosaic: 'mosaic-visibility.svg', prev: 'home/visibility.png', t: 'Real-time Visibility', d: 'Track tasks, checklists, and issues in real time across every restaurant. SessionPilot gives managers instant visibility into what’s done, what’s pending, and what needs attention.' }
   ];
   let activeCard = $state(1);
 
   /* ---- "One Platform": accordion that auto-advances every 5s while on screen ---- */
   const steps = [
-    ['Manage every location', 'Manage restaurant branches, operating hours, holidays, and employee clock-ins from one place with QR-based attendance.', 'Xi6ogIRS9PjjWCYqfjsJV92jCFs.png'],
-    ['Plan every shift', 'Build weekly schedules, collect availability and approve leave requests without a single spreadsheet.', 'dELKUiw4WYTpZ3HKKK8IVtGflI.png'],
-    ['See the month ahead', 'A clear monthly view of coverage, so gaps are spotted and fixed long before they become problems.', 'Xi6ogIRS9PjjWCYqfjsJV92jCFs.png'],
-    ['Keep every role clear', 'Define roles and responsibilities so every employee knows exactly what is expected on every shift.', 'dELKUiw4WYTpZ3HKKK8IVtGflI.png']
+    ['Manage every location', 'Manage restaurant branches, operating hours, holidays, and employee clock-ins from one place with QR-based attendance.', 'home/manage-location.png'],
+    ['Plan every shift', 'Build weekly schedules, collect availability and approve leave requests without a single spreadsheet.', 'home/plan-shift.png'],
+    ['See the month ahead', 'A clear monthly view of coverage, so gaps are spotted and fixed long before they become problems.', 'home/month-ahead.png'],
+    ['Keep every role clear', 'Define roles and responsibilities so every employee knows exactly what is expected on every shift.', 'home/role-clear.png']
   ];
   let step = $state(0);
   let platformEl = $state();
@@ -52,13 +52,17 @@
 
   /* ---- "How it works": tabs scrub the video ---- */
   const tabs = ['Week planning', 'Attendance', 'Shift planning'];
+  const videos = ['nLpQcbzQAcQWS4hJbUSqc9IrYA.mp4', 'home/attendance.mp4', 'home/shift-planning.mp4'];
   let tab = $state(0);
   let video = $state();
   function pickTab(i) {
     tab = i;
-    if (video?.duration) video.currentTime = (video.duration * i) / tabs.length;
-    video?.play().catch(() => {});
   }
+  $effect(() => {
+    tab; // reload and play whenever the tab (and so the source) changes
+    video?.load();
+    video?.play().catch(() => {});
+  });
 
   const faq = [
     ['Does SessionPilot replace paper checklists?', 'Yes. Digital opening and closing checklists replace paper entirely, with completion tracked in real time for every shift.'],
@@ -158,7 +162,7 @@
       {#each tabs as t, i}<button class:on={tab === i} onclick={() => pickTab(i)}>{t}</button>{/each}
     </div>
     <div class="frame">
-      <video bind:this={video} src="{base}/assets/nLpQcbzQAcQWS4hJbUSqc9IrYA.mp4" autoplay muted loop playsinline></video>
+      <video bind:this={video} src="{base}/assets/{videos[tab]}" autoplay muted loop playsinline></video>
     </div>
   </div>
 </section>
