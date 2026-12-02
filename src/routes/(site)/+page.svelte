@@ -93,7 +93,6 @@
     <div class="hero-shade"></div>
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="hero-in">
-      <span class="hero-badge reveal"><i></i>Restaurant operations platform<b>iOS · Android · Web</b></span>
       <Split text="Restaurant Operations. *Simplified.* Every Shift. Every Store." />
       <p class="hero-p reveal" style="--d:.5s">Everything your restaurant needs to run daily operations in one platform from opening checklists and food safety to employee scheduling, payroll reports, maintenance, communication, and compliance.</p>
       <div class="hero-ctas reveal" style="--d:.65s">
@@ -102,42 +101,6 @@
       </div>
     </div>
 
-    <!-- floating product widgets (decorative) -->
-    <div class="hw-layer" aria-hidden="true">
-      <div class="hw hw-1" style="--dz:1.2;--wd:1.1s">
-        <div class="hw-c">
-          <div class="hw-h"><span>Opening checklist</span><b>12/14</b></div>
-          <div class="hw-bar"><i style="--w:86%"></i></div>
-          <ul class="hw-list">
-            <li class="done">Unlock &amp; disarm</li>
-            <li class="done">Log fridge temps</li>
-            <li>Set up the pass</li>
-          </ul>
-        </div>
-      </div>
-      <div class="hw hw-2" style="--dz:.8;--wd:1.25s">
-        <div class="hw-c hw-row">
-          <img src="{base}/assets/FcQKk42EHfLdnZvoj6ItkuQFQ.png" alt="" />
-          <div><b>Daniel M. clocked in</b><span><i class="live"></i>08:58 · QR check-in</span></div>
-        </div>
-      </div>
-      <div class="hw hw-3" style="--dz:1.5;--wd:1.4s">
-        <div class="hw-c">
-          <div class="hw-h"><span>Walk-in fridge</span><em class="ok">OK</em></div>
-          <div class="hw-temp">3.2<small>°C</small></div>
-          <span class="hw-sub">Within safe range · 2 min ago</span>
-        </div>
-      </div>
-      <div class="hw hw-4" style="--dz:1;--wd:1.55s">
-        <div class="hw-c">
-          <div class="hw-h"><span>Shift coverage</span><b>96%</b></div>
-          <div class="hw-bars">
-            {#each [70, 88, 64, 96, 100, 92, 78] as h, i}<i style="--h:{h}%;--j:{i}"></i>{/each}
-          </div>
-          <div class="hw-days">{#each 'MTWTFSS' as d}<span>{d}</span>{/each}</div>
-        </div>
-      </div>
-    </div>
     <span class="hero-scroll" aria-hidden="true"><i></i></span>
   </div>
   <p class="trusted reveal"><span>Trusted by restaurants, cafés, hotels, and restaurant groups to digitize daily operations.</span></p>
