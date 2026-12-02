@@ -8,6 +8,7 @@
   import TstMarquee from '#lib/components/TstMarquee.svelte';
   import FaqSection from '#lib/components/FaqSection.svelte';
   import Cta from '#lib/components/Cta.svelte';
+  import CardPreview from '#lib/components/CardPreview.svelte';
 
   const logos = [
     ['1gO0UJmD8TyeYzvYheDIKH24xOc.png', 'Surya'], ['2tDRONCD1mM8k7ijcyqeSeJnQYk.png', 'Rooh'],
@@ -30,10 +31,10 @@
 
   /* ---- "Built for Restaurant Operations": hover/click expands a card ---- */
   const cards = [
-    { n: '01.', mosaic: 'mosaic-checklists.svg', prev: 'home/checklists.png', t: 'Opening & Closing Checklists', d: 'Standardize every shift with digital opening and closing checklists. Ensure tasks are completed consistently and nothing important is missed.' },
-    { n: '02.', mosaic: 'mosaic-sops.svg', prev: 'home/sops.png', t: 'Standard Operating Procedures', d: 'Give every employee clear, consistent instructions for completing tasks correctly across every shift.' },
-    { n: '03.', mosaic: 'mosaic-communication.svg', prev: 'home/communication.png', t: 'Team Communication', d: 'Announcements, shift updates, and team messages all in one place. SessionPilot keeps every restaurant aligned, with no missed information or extra work.' },
-    { n: '04.', mosaic: 'mosaic-visibility.svg', prev: 'home/visibility.png', t: 'Real-time Visibility', d: 'Track tasks, checklists, and issues in real time across every restaurant. SessionPilot gives managers instant visibility into what’s done, what’s pending, and what needs attention.' }
+    { n: '01.', mosaic: 'mosaic-checklists.svg', prev: 'checklists', t: 'Opening & Closing Checklists', d: 'Standardize every shift with digital opening and closing checklists. Ensure tasks are completed consistently and nothing important is missed.' },
+    { n: '02.', mosaic: 'mosaic-sops.svg', prev: 'sops', t: 'Standard Operating Procedures', d: 'Give every employee clear, consistent instructions for completing tasks correctly across every shift.' },
+    { n: '03.', mosaic: 'mosaic-communication.svg', prev: 'communication', t: 'Team Communication', d: 'Announcements, shift updates, and team messages all in one place. SessionPilot keeps every restaurant aligned, with no missed information or extra work.' },
+    { n: '04.', mosaic: 'mosaic-visibility.svg', prev: 'visibility', t: 'Real-time Visibility', d: 'Track tasks, checklists, and issues in real time across every restaurant. SessionPilot gives managers instant visibility into what’s done, what’s pending, and what needs attention.' }
   ];
   let activeCard = $state(1);
 
@@ -164,7 +165,7 @@
         onmouseenter={() => (activeCard = i)} onclick={() => (activeCard = i)}>
         <span class="num">{c.n}</span>
         <img class="mosaic" src="{base}/assets/{c.mosaic}" alt="" />
-        <div class="prev"><img src="{base}/assets/{c.prev}" alt="" /></div>
+        <div class="prev"><CardPreview kind={c.prev} /></div>
         <div class="ct"><h3>{c.t}</h3><p>{c.d}</p></div>
       </article>
     {/each}
