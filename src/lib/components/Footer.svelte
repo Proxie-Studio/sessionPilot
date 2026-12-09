@@ -2,6 +2,7 @@
   import { base } from '#lib/base.js';
   import { LINKEDIN, APPSTORE, PLAY } from '#lib/site.js';
   import Btn from './Btn.svelte';
+  import { GROUPS, toolsIn } from '#lib/data/tools.js';
   // [left %, top (px / 1.6), opacity] of the blinking squares rising above the big wordmark
   const spots = [[16,6,.5],[22,2,1],[27,4,.4],[35,0,.7],[44,5,.6],[49,1,1],[56,9,.5],[63,3,.4],[72,4,.6],[79,0,.8],[86,6,.4]];
   const cols = [
@@ -38,6 +39,15 @@
       <div class="foot-cols">
         {#each cols as [h, links]}
           <div><h5>{h}</h5>{#each links as [l, href]}<a href="{base}{href}">{l}</a>{/each}</div>
+        {/each}
+      </div>
+    </div>
+    <!-- Every Tools page, grouped like the mega-menu -->
+    <div class="foot-tools">
+      <a class="foot-tools-h" href="{base}/tools">Tools</a>
+      <div class="foot-cols">
+        {#each GROUPS as g}
+          <div><h5>{g.name}</h5>{#each toolsIn(g.key) as t}<a href="{base}/tools/{t.slug}">{t.name}</a>{/each}</div>
         {/each}
       </div>
     </div>

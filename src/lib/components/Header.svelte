@@ -4,9 +4,28 @@
   import { afterNavigate } from '$app/navigation';
   import { NAV, APP } from '#lib/site.js';
   import Btn from './Btn.svelte';
+  import ToolIcon from './ToolIcon.svelte';
   import { hoverPill } from '#lib/actions.js';
+  import { GROUPS, toolsIn } from '#lib/data/tools.js';
 
   let scrolled = $state(false);
+  // Mega-menu spans the whole floating bar: measure it relative to the Tools item on open.
+  let mega = $state({ left: 0, width: 0 });
+  function placeMega(node) {
+    const place = () => {
+      const dd = node.getBoundingClientRect();
+      const bar = node.closest('.nav-in').getBoundingClientRect();
+      mega = { left: bar.left - dd.left, width: bar.width };
+    };
+    node.addEventListener('pointerenter', place);
+    node.addEventListener('focusin', place);
+    return {
+      destroy() {
+        node.removeEventListener('pointerenter', place);
+        node.removeEventListener('focusin', place);
+      }
+    };
+  }
   let open = $state(false); // mobile menu
   const path = $derived(page.url.pathname.slice(base.length).replace(/\/$/, '') || '/');
   // Industry sub-pages highlight "Industries", card fees highlights "POS"
@@ -17,7 +36,9 @@
         ? '/pos'
         : path.startsWith('/article')
           ? '/article'
-          : path
+          : path.startsWith('/tools')
+            ? '/tools'
+            : path
   );
   // Flat list for the mobile menu (sub-pages indented under their parent)
   const flat = NAV.flatMap((n) => [{ ...n, sub: false }, ...(n.children ?? []).map((c) => ({ ...c, sub: true }))]);
@@ -37,16 +58,46 @@
     <nav class="links" use:hoverPill>
       {#each NAV as n, i}
         {#if i}<i></i>{/if}
-        {#if n.children}
-          <!-- Opens on hover and on keyboard focus (focus-within) -->
+        {#if n.mega}
+          <!-- Tools mega-menu: four groups as columns; opens on hover and keyboard focus -->
+          <div class="dd mega" use:placeMega>
+            <a href={base + n.href} class:cur={current === n.href} aria-haspopup="true">{n.label}</a>
+            <div class="dd-menu mega-menu" style="--ml:{mega.left}px;--mw:{mega.width || 1000}px">
+              <div class="mega-in">
+                <div class="mega-cols">
+                  {#each GROUPS as g}
+                    <div class="mega-col">
+                      <span class="mega-h">{g.name}</span>
+                      {#each toolsIn(g.key) as t}
+                        <a href="{base}/tools/{t.slug}" class:on={path === '/tools/' + t.slug}>
+                          <span class="mi"><ToolIcon slug={t.slug} size={18} /></span>
+                          <span class="mt"><b>{t.name}</b><small>{t.menu}</small></span>
+                        </a>
+                      {/each}
+                    </div>
+                  {/each}
+                </div>
+                <a class="mega-all" href="{base}/tools">See all tools <span>→</span></a>
+              </div>
+            </div>
+          </div>
+        {:else if n.children}
+          <!-- Same look as the Tools mega-menu, items in one row. Opens on hover and keyboard focus. -->
           <div class="dd">
             <a href={base + n.href} class:cur={current === n.href} aria-haspopup="true">{n.label}</a>
-            <div class="dd-menu">
-              <ul>
-                {#each n.children as c}
-                  <li><a href={base + c.href} class:on={path === c.href}>{c.label}</a></li>
-                {/each}
-              </ul>
+            <div class="dd-menu mega-menu mega-sm" style="--n:{n.children.length}">
+              <div class="mega-in">
+                <div class="mega-col">
+                  <span class="mega-h">{n.label}</span>
+                  {#each n.children as c}
+                    <a href={base + c.href} class:on={path === c.href}>
+                      <span class="mi"><ToolIcon slug={c.icon} size={18} /></span>
+                      <span class="mt"><b>{c.label}</b><small>{c.line}</small></span>
+                    </a>
+                  {/each}
+                </div>
+                <a class="mega-all" href={base + n.href}>See all {n.label.toLowerCase()} <span>→</span></a>
+              </div>
             </div>
           </div>
         {:else}

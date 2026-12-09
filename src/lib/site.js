@@ -9,17 +9,19 @@ export const NAV = [
   {
     label: 'Industries',
     href: '/industries',
-    // Shown in the hover dropdown under "Industries"
+    // Shown in the hover dropdown under "Industries" (same look as the Tools mega-menu).
+    // icon: a key in src/lib/data/toolIcons.js; line: one sentence under the name.
     children: [
-      { label: 'Restaurants', href: '/restaurants' },
-      { label: 'Hotels', href: '/hotels' },
-      { label: 'Hospitality', href: '/hospitality' }
+      { label: 'Restaurants', href: '/restaurants', icon: 'restaurants', line: 'Daily operations, teams and food safety in one platform.' },
+      { label: 'Hotels', href: '/hotels', icon: 'hotels', line: 'Housekeeping, maintenance and guest services in one place.' },
+      { label: 'Hospitality', href: '/hospitality', icon: 'hospitality', line: 'Guest services, staff and upkeep across your business.' }
     ]
   },
   { label: 'Features', href: '/features' },
   { label: 'POS', href: '/pos' },
   { label: 'Integrations', href: '/intergrations' },
-  { label: 'Tools', href: '/tools' },
+  // Opens the Tools mega-menu: the four groups from src/lib/data/tools.js as columns
+  { label: 'Tools', href: '/tools', mega: true },
   { label: 'Pricing', href: '/pricing' },
   { label: 'Contact', href: '/contact' },
   { label: 'Testimonials', href: '/testimonials' },

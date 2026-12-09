@@ -1,4 +1,4 @@
-// Content for the five "product-style" pages (Integrations, Tools, Restaurants, Hotels, Hospitality).
+// Content for the four "product-style" pages (Integrations, Restaurants, Hotels, Hospitality).
 const toolsBase = {
   sub: 'Everything your restaurant needs to manage daily operations, teams, food safety, and compliance in one platform.',
   heroImg: 'rrQzUfpOCmHYEhPahce4WOpEyZo.png',
@@ -26,7 +26,6 @@ const toolsBase = {
 
 export const products = {
   intergrations: { ...toolsBase, eyebrow: 'Intergrations', h1: 'Intergrations' },
-  tools: { ...toolsBase, eyebrow: 'Tools', h1: 'Tools for the operations' },
   restaurants: {
     ...toolsBase,
     eyebrow: 'Restaurants',

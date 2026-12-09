@@ -6,7 +6,7 @@
   import Dots from './Dots.svelte';
   import Cta from './Cta.svelte';
 
-  /** Shared template for Integrations / Tools / Restaurants / Hotels / Hospitality. */
+  /** Shared template for Integrations / Restaurants / Hotels / Hospitality. */
   let { o } = $props();
   const logos = [
     'mHb4hlib3lZwdfaU38AEsPlZeg.png', 'YcoyBH9fctaivkGpRWIdhs0kIO4.png', '4QNuoyMA1d4HQPACuFqcyHCpzNE.png',
